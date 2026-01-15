@@ -1,0 +1,20 @@
+{% extends 'employees/base.html' %}
+{% block page_title %}Hapus Payroll{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white"><i class="bi bi-exclamation-triangle"></i> Konfirmasi Hapus</div>
+    <div class="card-body">
+        <p class="lead">Apakah Anda yakin ingin menghapus data payroll berikut?</p>
+        <div class="alert alert-warning">
+            <strong>{{ payroll.employee.full_name }}</strong><br>
+            Periode: {{ payroll.month }}/{{ payroll.year }}<br>
+            Gaji Bersih: Rp {{ payroll.net_salary|floatformat:0 }}
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Ya, Hapus</button>
+            <a href="{% url 'payroll_list' %}" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

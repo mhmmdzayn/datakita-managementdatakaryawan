@@ -1,0 +1,42 @@
+{% extends 'employees/base.html' %}
+
+{% block title %}Gallery Karyawan - DataKita{% endblock %}
+{% block page_title %}Gallery Karyawan{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    {% for employee in employees %}
+    <div class="col-md-3 col-sm-6">
+        <div class="card h-100 border-0 shadow-sm text-center py-4">
+            <div class="mb-3">
+                {% if employee.photo %}
+                    <img src="{{ employee.photo.url }}" class="rounded-circle shadow-sm" 
+                         style="width: 140px; height: 140px; object-fit: cover; border: 4px solid #fff;" 
+                         alt="{{ employee.first_name }}">
+                {% else %}
+                    <div class="rounded-circle bg-light d-flex align-items-center justify-content-center mx-auto shadow-sm" 
+                         style="width: 140px; height: 140px; border: 4px solid #fff;">
+                        <i class="bi bi-person-fill text-secondary" style="font-size: 4.5rem;"></i>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="card-body p-2">
+                <h5 class="fw-bold text-dark mb-1">
+                    {{ employee.full_name }}
+                </h5>               
+                <div class="d-flex justify-content-center">
+                    <a href="{% url 'employee_update' employee.id %}" class="btn btn-primary rounded-pill px-4">
+                        <i class="bi bi-pencil-fill me-2"></i>Edit
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+        <p class="text-muted">Tidak ada data karyawan.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

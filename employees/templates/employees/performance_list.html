@@ -1,0 +1,43 @@
+{% extends 'employees/base.html' %}
+{% block page_title %}Data Performance{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-graph-up"></i> Data Performance</span>
+        <a href="{% url 'performance_create' %}" class="btn btn-light btn-sm"><i class="bi bi-plus-circle"></i> Tambah Performance</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Karyawan</th>
+                        <th>Periode Review</th>
+                        <th>Tanggal Review</th>
+                        <th>Rata-rata Skor</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for performance in performances %}
+                    <tr>
+                        <td>{{ performance.employee.full_name }}</td>
+                        <td>{{ performance.review_period }}</td>
+                        <td>{{ performance.review_date|date:"d M Y" }}</td>
+                        <td>
+                            <span class="badge bg-{% if performance.average_score >= 4 %}success{% elif performance.average_score >= 3 %}primary{% else %}warning{% endif %}">
+                                {{ performance.average_score|floatformat:1 }}/5
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'performance_update' performance.pk %}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'performance_delete' performance.pk %}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

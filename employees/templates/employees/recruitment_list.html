@@ -1,0 +1,45 @@
+{% extends 'employees/base.html' %}
+{% block page_title %}Data Recruitment{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-person-plus-fill"></i> Data Recruitment</span>
+        <a href="{% url 'recruitment_create' %}" class="btn btn-light btn-sm"><i class="bi bi-plus-circle"></i> Tambah Recruitment</a>
+    </div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Nama Pelamar</th>
+                        <th>Posisi</th>
+                        <th>Email</th>
+                        <th>Telepon</th>
+                        <th>Status</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for recruitment in recruitments %}
+                    <tr>
+                        <td>{{ recruitment.applicant_name }}</td>
+                        <td>{{ recruitment.position.title }}</td>
+                        <td>{{ recruitment.applicant_email }}</td>
+                        <td>{{ recruitment.applicant_phone }}</td>
+                        <td>
+                            <span class="badge bg-{% if recruitment.status == 'hired' %}success{% elif recruitment.status == 'rejected' %}danger{% else %}primary{% endif %}">
+                                {{ recruitment.get_status_display }}
+                            </span>
+                        </td>
+                        <td>
+                            <a href="{% url 'recruitment_update' recruitment.pk %}" class="btn btn-sm btn-warning"><i class="bi bi-pencil"></i></a>
+                            <a href="{% url 'recruitment_delete' recruitment.pk %}" class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

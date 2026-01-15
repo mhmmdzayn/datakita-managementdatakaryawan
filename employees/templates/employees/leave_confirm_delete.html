@@ -1,0 +1,19 @@
+{% extends 'employees/base.html' %}
+{% block page_title %}Hapus Cuti{% endblock %}
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white"><i class="bi bi-exclamation-triangle"></i> Konfirmasi Hapus</div>
+    <div class="card-body">
+        <p class="lead">Apakah Anda yakin ingin menghapus data cuti berikut?</p>
+        <div class="alert alert-warning">
+            <strong>{{ leave.employee.full_name }}</strong> - {{ leave.get_leave_type_display }}<br>
+            {{ leave.start_date|date:"d M Y" }} s/d {{ leave.end_date|date:"d M Y" }}
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Ya, Hapus</button>
+            <a href="{% url 'leave_list' %}" class="btn btn-secondary"><i class="bi bi-x-circle"></i> Batal</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

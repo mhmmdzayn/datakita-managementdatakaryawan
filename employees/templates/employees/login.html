@@ -1,0 +1,130 @@
+{% extends 'employees/base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        height: 100vh;
+        display: flex;
+        align-items: center;
+    }
+
+    .login-container {
+        margin-top: -50px;
+    }
+
+    .card-login {
+        border: none;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px); /* Efek kaca */
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+
+    .form-control-lg {
+        border-radius: 12px;
+        font-size: 1rem;
+        padding: 12px 15px;
+        background-color: #f8fafc;
+        border: 1px solid #e2e8f0;
+        transition: all 0.3s ease;
+    }
+
+    .form-control-lg:focus {
+        background-color: #fff;
+        border-color: #3b82f6;
+        box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+    }
+
+    .btn-login {
+        border-radius: 12px;
+        padding: 12px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        transition: all 0.3s ease;
+        background: #0f172a;
+        border: none;
+    }
+
+    .btn-login:hover {
+        background: #1e293b;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.3);
+    }
+
+    .login-logo {
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #0f172a;
+        letter-spacing: -1px;
+    }
+
+    .login-logo i {
+        color: #3b82f6;
+    }
+
+    label {
+        font-weight: 500;
+        color: #475569;
+        margin-bottom: 8px;
+        font-size: 0.9rem;
+    }
+</style>
+
+<div class="row justify-content-center w-100 login-container">
+    <div class="col-md-5 col-lg-4">
+        <div class="card card-login">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <div class="login-logo mb-2">
+                        <i class="bi bi-database-fill"></i> DataKita
+                    </div>
+                    <p class="text-muted fw-medium">Silakan masuk ke akun Anda</p>
+                </div>
+
+                <form method="post" autocomplete="off">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="username">Username</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0" style="border-radius: 12px 0 0 12px;">
+                                <i class="bi bi-person text-muted"></i>
+                            </span>
+                            <input type="text" id="username" name="username" 
+                                   class="form-control form-control-lg border-start-0" 
+                                   placeholder="Username" 
+                                   style="border-radius: 0 12px 12px 0;" required>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="password">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0" style="border-radius: 12px 0 0 12px;">
+                                <i class="bi bi-lock text-muted"></i>
+                            </span>
+                            <input type="password" id="password" name="password" 
+                                   class="form-control form-control-lg border-start-0" 
+                                   placeholder="Password" 
+                                   style="border-radius: 0 12px 12px 0;" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-login btn-lg w-100 mb-3">
+                        Login Sekarang <i class="bi bi-arrow-right-short ms-1"></i>
+                    </button>
+                    
+                    <div class="text-center">
+                        <small class="text-muted">Lupa password? Hubungi Admin IT</small>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4 text-muted">
+            <small>&copy; 2026 DataKita Project. All rights reserved.</small>
+        </div>
+    </div>
+</div>
+{% endblock %}

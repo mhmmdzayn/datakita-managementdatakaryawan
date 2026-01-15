@@ -1,0 +1,27 @@
+{% extends 'employees/base.html' %}
+
+{% block page_title %}Hapus Karyawan{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-danger text-white">
+        <i class="bi bi-exclamation-triangle"></i> Konfirmasi Hapus
+    </div>
+    <div class="card-body">
+        <p class="lead">Apakah Anda yakin ingin menghapus karyawan berikut?</p>
+        <div class="alert alert-warning">
+            <strong>{{ employee.employee_id }} - {{ employee.full_name }}</strong><br>
+            {{ employee.position.title }} - {{ employee.department.name }}
+        </div>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">
+                <i class="bi bi-trash"></i> Ya, Hapus
+            </button>
+            <a href="{% url 'employee_list' %}" class="btn btn-secondary">
+                <i class="bi bi-x-circle"></i> Batal
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
